@@ -27,7 +27,7 @@ type GetMessagesParams struct {
 	SortAsc    bool           `json:"sort_asc"`
 	Limit      int            `json:"limit" binding:"omitempty,min=1,max=1000"`
 }
-
+																		
 // Структура Handler для записи лога в БД
 type PushRequest struct {
 	AppID    string         `json:"app_id"   binding:"required,min=3,max=50"`
@@ -36,7 +36,7 @@ type PushRequest struct {
 	Metadata map[string]any `json:"metadata"`
 }
 
-
+// Структура для пометки о прочтении (массово или точечно)
 type MarkReadParams struct {
 	AppID      string         `json:"app_id" binding:"required"`
 	UidsList   []uuid.UUID    `json:"uids_list,omitempty"`

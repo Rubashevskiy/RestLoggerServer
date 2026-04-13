@@ -30,5 +30,3 @@
         - v_protocol   smallint NOT NULL                       -- Версия протокола
 
 TO-DO ADD slog logger(json)
-
-
