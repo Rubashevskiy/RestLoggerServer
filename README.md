@@ -32,4 +32,30 @@
         - read_flg     boolean NOT NULL DEFAULT false          -- Флаг прочтения
         - v_protocol   smallint NOT NULL                       -- Версия протокола
 
+ENV:
+# Имя сервера
+APP_NAME=LogAnalytics
+# Порт сервера
+APP_PORT=:8080
+# Режим dev - prom
+APP_ENV=dev
+# Таймауты
+# DB
+DB_MAX_CONNS=10
+DB_MIN_CONNS=2
+DB_MAX_LIFETIME=1h
+DB_MAX_IDLE=30m
+DB_CONNECT_TIMEOUT=5s
+# HTTP
+HTTP_READ_TIMEOUT=2s
+HTTP_WRITE_TIMEOUT=10s
+HTTP_IDLE_TIMEOUT=60s
+HTTP_SHUTDOWN_TIME=5s
+# Строка подключения к БД postgres для работы логера
+DSN_LOG=postgres://login:password@localhost/db_name?sslmode=disable
+# Строка подключения к БД postgres для развертывания БД (Миграция)
+DSN_MIGR=postgres://login:password@localhost/db_name?sslmode=disable
+# Путь к файлам миграции
+PATH_MIGR=file://migrations
+# TO-DO
 TO-DO ADD slog logger(json)
