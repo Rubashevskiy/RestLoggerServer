@@ -60,9 +60,11 @@ func main() {
 	router.GET("/system/healthcheck", func(c *gin.Context) {
 		handler.HealthCheck(c, startTime, router, cfg)
 	})
-
+	// Push логов в базу
 	router.POST("/api/log/push", handler.PushLog)
+	// Получение логов из базы
 	router.POST("/api/log/read", handler.GetMessages)
+	// Пометка о прочтении логов
 	router.POST("/api/log/confirm", handler.MarkAsRead)
 
 	// 7. Настройка и запуск сервера
