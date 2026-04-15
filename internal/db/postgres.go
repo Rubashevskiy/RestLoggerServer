@@ -22,8 +22,6 @@ func NewPool(ctx context.Context, cfg config.Config) (*pgxpool.Pool, error) {
 	pgxCfg.MinConns = cfg.DB.MinConns
 	pgxCfg.MaxConnLifetime = cfg.DB.MaxConnLifetime
 	pgxCfg.MaxConnIdleTime = cfg.DB.MaxConnIdleTime
-	
-	// Таймаут на установку ОДНОГО физического соединения
 	pgxCfg.ConnConfig.ConnectTimeout = cfg.DB.ConnectTimeout
 
 	// 3. Создаем пул объектов
